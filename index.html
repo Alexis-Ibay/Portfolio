@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexis | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <h1 class="logo">My Portfolio</h1>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="section home">
+    <div class="home-content">
+      <div class="home-image">
+        <div class="image-bg"></div>
+        <img src="image/pfp.png" alt="Profile Image">
+      </div>
+      <div class="home-text">
+        <h2>Hi, I'm <span>Alexis</span></h2>
+        <h3>I'm a <span>Web Developer</span></h3>
+        <p>
+          I love designing and building clean, responsive, and creative web pages. 
+          My goal is to bring ideas to life using modern web technologies and a passion for design.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about">
+    <h2>About Me</h2>
+    <p>
+      Hi, I'm <strong>Alexis</strong> — a passionate and curious college student with a deep interest in 
+      <strong>web development, design, and technology</strong>. Ever since I discovered how websites 
+      connect creativity with logic, I’ve been inspired to learn how to build meaningful digital experiences.
+    </p>
+    <p>
+      Beyond coding, I enjoy exploring new ideas, playing volleyball and basketball, and learning different languages. 
+      These activities help me stay creative, disciplined, and open-minded — qualities I carry into every project I create.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section projects">
+    <h2>Projects / Works</h2>
+    <div class="project-container">
+      <div class="project-card">
+        <img src="image/my.jfif" alt="Portfolio Website">
+        <h3>Personal Portfolio Website</h3>
+        <p>My first web project showcasing responsive design and layout structure.</p>
+      </div>
+      <div class="project-card">
+        <img src="image/book.jfif" alt="Library System">
+        <h3>Library Management Page</h3>
+        <p>A conceptual layout for a school library system, focusing on usability.</p>
+      </div>
+      <div class="project-card">
+        <img src="image/landing.png" alt="Interactive Landing">
+        <h3>Interactive Landing Page</h3>
+        <p>A visually appealing landing page built using scroll snapping and animations. Features smooth navigation between sections and adaptive layout for both mobile and desktop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:alexisibay10@gmail.com">alexisibay10@gmail.com</a></p>
+    <p>Facebook: <a href="https://www.facebook.com/AlexisPHytchannel">Alexis Ibay</a></p>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Alexis. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Scroll-based active nav indicator
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (pageYOffset >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
